@@ -256,23 +256,23 @@ function Hero({ educationExpanded, setEducationExpanded }: { educationExpanded: 
               <p>
                 I am a postdoctoral researcher at the{" "}
                 <a href="https://www.ualberta.ca" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">University of Alberta</a>
-                {" "}and{" "}
-                <a href="https://www.amii.ca" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Amii</a>
+                {" "}and the{" "}
+                <a href="https://www.amii.ca" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Alberta Machine Intelligence Institute (Amii)</a>
                 , working with{" "}
                 <a href="https://drmatttaylor.net" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Matt Taylor</a>
                 {" "}in the{" "}
-                <a href="https://irll.ca" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">IRL Lab</a>
-                . I am also affiliated with{" "}
-                <a href="http://rlai.ualberta.ca/" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">RLAI</a>
+                <a href="https://irll.ca" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Intelligent Robot Learning (IRL) Lab</a>
+                . I am also affiliated with the{" "}
+                <a href="http://rlai.ualberta.ca/" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Reinforcement Learning and Artificial Intelligence (RLAI) Lab</a>
                 .
               </p>
               <p>
-                I am currently interested in how AI agents can develop conversational capabilities for human–robot dialogue that support task autonomy in open-world scenarios.
+                I am currently interested in how AI agents can develop conversational capabilities for human–robot dialogue that support task autonomy and continual learning in open-world scenarios.
               </p>
               <p>
                 I completed my Ph.D. in Computer Science at{" "}
                 <a href="https://www.tufts.edu" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Tufts University</a>
-                {" "}with a focus on AI and Robotics, where I worked with{" "}
+                {" "}with a focus on AI and Robotics, where I was advised by{" "}
                 <a href="https://www.cs.tufts.edu/~jsinapov" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Jivko Sinapov</a>
                 {" "}and{" "}
                 <a href="https://engineering.tufts.edu/cs/people/faculty/matthias-scheutz" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Matthias Scheutz</a>
