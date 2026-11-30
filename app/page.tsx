@@ -289,7 +289,7 @@ function Hero({ educationExpanded, setEducationExpanded }: { educationExpanded: 
                 <a href="#research" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Know more about my research →</a>
               </p>
               <p>
-                I am always looking for awesome collaborators — if a project seems interesting to you, please don’t hesitate to{" "}
+                I am always looking for awesome collaborators. If a project seems interesting to you, please don’t hesitate to{" "}
                 <a href="#contact" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">contact me</a>
                 {" "}for a chat.
               </p>
