@@ -1,6 +1,6 @@
 "use client";
-import { useState, useEffect, type ReactNode } from "react";
-import { Menu, Moon, SunMedium, Mail, MapPin, Github, Linkedin, FileText, GraduationCap, FlaskConical, BookOpen, Newspaper, LibraryBig, ArrowRight, Link as LinkIcon, ChevronDown, School } from "lucide-react";
+import { useState, type ReactNode } from "react";
+import { Mail, MapPin, Github, Linkedin, FileText, GraduationCap, FlaskConical, BookOpen, Newspaper, LibraryBig, ArrowRight, Link as LinkIcon, ChevronDown, School } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -8,6 +8,8 @@ import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import Image from "next/image";
 import Link from "next/link";
+import PageWrapper from "@/components/PageWrapper";
+import ProjectCards from "@/components/ProjectCards";
 
 // ---- Quick config (edit these) ----
 const PROFILE = {
@@ -24,6 +26,9 @@ const PROFILE = {
   cv: "/cv.pdf",
   interests: ["Open-world robotics", "Human–robot interaction", "RL for robotics", "Neuro-symbolic AI", "Force-based manipulation"],
 };
+
+/** Inline text links: stronger blue in light mode so they stand out from body copy. */
+const LINK = "text-[#0056a4] dark:text-[#3AAFB9] hover:underline";
 
 const PUBS = [
   {
@@ -129,27 +134,6 @@ const PUBS = [
   },
 ];
 
-const PROJECTS = [
-  {
-    slug: "force-space",
-    title: "Object-based Force-space Learning",
-    img: "/fs-hero.jpg",
-    blurb: "Robot-agnostic policies; sim→real (Spot/UR5/Panda/Kinova).",
-  },
-  {
-    slug: "neurosymbolic-open-world",
-    title: "Neurosymbolic Systems for Open-world Novelty Handling",
-    img: "/ns-hero.jpg",
-    blurb: "Reasoning + RL for novelty detection, adaptation, and recovery.",
-  },
-  {
-    slug: "open-world-benchmarks",
-    title: "Domains for Open-world Benchmarking",
-    img: "/ng-hero.jpg",
-    blurb: "NovelGym and evaluation suites for hybrid planning+RL agents.",
-  },
-];
-
 const TEACHING = [
   { course: "Introduction to Data Structures", role: "Instructor", term: "Summer 2024" },
   { course: "Artificial Intelligence", role: "TA", term: "Spring 2023, Fall 2023, Spring 2024" },
@@ -161,7 +145,7 @@ const DISSERTATION_URL = "https://www.proquest.com/openview/58923caf9b69fdec8403
 const NEWS: { date: string; text: ReactNode }[] = [
   { date: "Nov 2026", text: "Joined the University of Alberta and Amii as a Postdoctoral Researcher with Matt Taylor in the IRL Lab." },
   { date: "Aug 2026", text: "Graduated from Tufts University." },
-  { date: "May 2026", text: <>Defended my Ph.D. dissertation, <a href={DISSERTATION_URL} target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Structured Abstractions for Learning and Adaptation in Open-World Environments</a>.</> },
+  { date: "May 2026", text: <>Defended my Ph.D. dissertation, <a href={DISSERTATION_URL} target="_blank" rel="noopener noreferrer" className={LINK}>Structured Abstractions for Learning and Adaptation in Open-World Environments</a>.</> },
   { date: "May 2025", text: "FLEX at ICRA 2025 (Atlanta, GA)." },
   { date: "Jan 2025", text: "AAAI 2025: Oral on neurosymbolic cognitive architecture (Open World AI)." },
   { date: "Dec 2024", text: "Joined ONR grant on force-based learning & rapid novelty adaptation using Spot." },
@@ -174,55 +158,6 @@ const TAGS = {
   primary: "bg-[#E5E1EE] text-zinc-900 dark:bg-[#E5E1EE]/80 dark:text-zinc-900",
   neutral: "bg-zinc-100 text-zinc-700 dark:bg-zinc-800/60 dark:text-zinc-200",
 };
-
-function NavItem({ href, children }: { href: string; children: React.ReactNode }) {
-  return (
-    <a href={href} className="px-3 py-2 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 transition">
-      {children}
-    </a>
-  );
-}
-
-function Header({ dark, setDark, mounted }: { dark: boolean; setDark: (v: boolean) => void; mounted: boolean }) {
-  const [open, setOpen] = useState(false);
-  return (
-    <header className="sticky top-0 z-50 bg-[#E0E1E9] dark:bg-[#2A3D42] border-b dark:border-zinc-700/50">
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
-          <a href="#top" className="font-semibold tracking-tight text-lg">{PROFILE.name}</a>
-          <nav className="hidden md:flex items-center gap-1 text-sm">
-            <NavItem href="#top">About</NavItem>
-            <NavItem href="#news">News</NavItem>
-            <NavItem href="#research">Research</NavItem>
-            <NavItem href="#publications">Publications</NavItem>
-            <NavItem href="#teaching">Teaching</NavItem>
-            <NavItem href="#contact">Contact</NavItem>
-          </nav>
-          <div className="flex items-center gap-2">
-            {mounted && (
-              <Button variant="ghost" size="icon" onClick={() => { const next = !dark; setDark(next); const root = document.documentElement; root.classList.toggle('dark', next); try { localStorage.setItem('theme', next ? 'dark' : 'light'); } catch {} }} aria-label="Toggle theme">
-                {dark ? <SunMedium className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
-              </Button>
-            )}
-            <Button variant="ghost" size="icon" className="md:hidden" onClick={() => setOpen(!open)}>
-              <Menu className="h-5 w-5" />
-            </Button>
-          </div>
-        </div>
-        {open && (
-          <div className="md:hidden pb-3 flex flex-col gap-1 text-sm">
-            <NavItem href="#top">About</NavItem>
-            <NavItem href="#news">News</NavItem>
-            <NavItem href="#research">Research</NavItem>
-            <NavItem href="#publications">Publications</NavItem>
-            <NavItem href="#teaching">Teaching</NavItem>
-            <NavItem href="#contact">Contact</NavItem>
-          </div>
-        )}
-      </div>
-    </header>
-  );
-}
 
 function Hero({ educationExpanded, setEducationExpanded }: { educationExpanded: boolean; setEducationExpanded: (v: boolean) => void }) {
   return (
@@ -255,15 +190,15 @@ function Hero({ educationExpanded, setEducationExpanded }: { educationExpanded: 
             <div className="mt-4 space-y-3 leading-relaxed text-zinc-700 dark:text-zinc-300">
               <p>
                 I am a postdoctoral researcher at the{" "}
-                <a href="https://www.ualberta.ca" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">University of Alberta</a>
+                <a href="https://www.ualberta.ca" target="_blank" rel="noopener noreferrer" className={LINK}>University of Alberta</a>
                 {" "}and the{" "}
-                <a href="https://www.amii.ca" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Alberta Machine Intelligence Institute (Amii)</a>
+                <a href="https://www.amii.ca" target="_blank" rel="noopener noreferrer" className={LINK}>Alberta Machine Intelligence Institute (Amii)</a>
                 , working with{" "}
-                <a href="https://drmatttaylor.net" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Matt Taylor</a>
+                <a href="https://drmatttaylor.net" target="_blank" rel="noopener noreferrer" className={LINK}>Matt Taylor</a>
                 {" "}in the{" "}
-                <a href="https://irll.ca" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Intelligent Robot Learning (IRL) Lab</a>
+                <a href="https://irll.ca" target="_blank" rel="noopener noreferrer" className={LINK}>Intelligent Robot Learning (IRL) Lab</a>
                 . I am also affiliated with the{" "}
-                <a href="http://rlai.ualberta.ca/" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Reinforcement Learning and Artificial Intelligence (RLAI) Lab</a>
+                <a href="http://rlai.ualberta.ca/" target="_blank" rel="noopener noreferrer" className={LINK}>Reinforcement Learning and Artificial Intelligence (RLAI) Lab</a>
                 .
               </p>
               <p>
@@ -271,13 +206,13 @@ function Hero({ educationExpanded, setEducationExpanded }: { educationExpanded: 
               </p>
               <p>
                 I completed my Ph.D. in Computer Science at{" "}
-                <a href="https://www.tufts.edu" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Tufts University</a>
+                <a href="https://www.tufts.edu" target="_blank" rel="noopener noreferrer" className={LINK}>Tufts University</a>
                 {" "}with a focus on AI and Robotics, where I was advised by{" "}
-                <a href="https://www.cs.tufts.edu/~jsinapov" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Jivko Sinapov</a>
+                <a href="https://www.cs.tufts.edu/~jsinapov" target="_blank" rel="noopener noreferrer" className={LINK}>Jivko Sinapov</a>
                 {" "}and{" "}
-                <a href="https://engineering.tufts.edu/cs/people/faculty/matthias-scheutz" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Matthias Scheutz</a>
+                <a href="https://engineering.tufts.edu/cs/people/faculty/matthias-scheutz" target="_blank" rel="noopener noreferrer" className={LINK}>Matthias Scheutz</a>
                 . My{" "}
-                <a href="https://www.proquest.com/openview/58923caf9b69fdec8403710154acaefb/1?pq-origsite=gscholar&cbl=18750&diss=y" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">dissertation</a>
+                <a href="https://www.proquest.com/openview/58923caf9b69fdec8403710154acaefb/1?pq-origsite=gscholar&cbl=18750&diss=y" target="_blank" rel="noopener noreferrer" className={LINK}>dissertation</a>
                 {" "}explored how structured abstractions can help robots to learn and adapt when facing novelty in open-world environments.
               </p>
               <p>
@@ -286,11 +221,11 @@ function Hero({ educationExpanded, setEducationExpanded }: { educationExpanded: 
               </p>
               <p>
                 My long-term goal is to build autonomous robots that can handle the unexpected and efficiently learn, adapt, and improve by observing our daily lives — not just tools, but lifelong collaborators in our homes and workplaces.{" "}
-                <a href="#research" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Know more about my research →</a>
+                <a href="#research" className={LINK}>Know more about my research →</a>
               </p>
               <p>
                 I am always looking for awesome collaborators. If a project seems interesting to you, please don’t hesitate to{" "}
-                <a href="#contact" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">contact me</a>
+                <a href="#contact" className={LINK}>contact me</a>
                 {" "}for a chat.
               </p>
             </div>
@@ -354,11 +289,11 @@ function Hero({ educationExpanded, setEducationExpanded }: { educationExpanded: 
                     <div className="text-zinc-600 dark:text-zinc-400">Tufts University</div>
                     <div className="text-xs text-zinc-500 dark:text-zinc-400">
                       Advisors:{" "}
-                      <a href="https://scholar.google.com/citations?user=-mHoWKEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">
+                      <a href="https://scholar.google.com/citations?user=-mHoWKEAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" className={LINK}>
                         Prof. Jivko Sinapov
                       </a>
                       {" & "}
-                      <a href="https://scholar.google.com/citations?user=5yT3GScAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">
+                      <a href="https://scholar.google.com/citations?user=5yT3GScAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" className={LINK}>
                         Prof. Matthias Scheutz
                       </a>
                     </div>
@@ -375,7 +310,7 @@ function Hero({ educationExpanded, setEducationExpanded }: { educationExpanded: 
                     <div className="text-zinc-600 dark:text-zinc-400">Washington State University</div>
                     <div className="text-xs text-zinc-500 dark:text-zinc-400">
                       Advisors:{" "}
-                      <a href="https://scholar.google.com/citations?user=edQgLXcAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">
+                      <a href="https://scholar.google.com/citations?user=edQgLXcAAAAJ&hl=en" target="_blank" rel="noopener noreferrer" className={LINK}>
                         Prof. Matthew E. Taylor
                       </a>
                     </div>
@@ -404,13 +339,16 @@ function Hero({ educationExpanded, setEducationExpanded }: { educationExpanded: 
 }
 
 function Research() {
-  const [expandedProject, setExpandedProject] = useState<string | null>(null);
-
   return (
     <section id="research" className="max-w-6xl mx-auto px-4 py-8">
-      <div className="flex items-center gap-2 mb-3">
-        <FlaskConical className="h-5 w-5" aria-hidden />
-        <h2 className="text-xl font-semibold tracking-tight">Research</h2>
+      <div className="flex items-center justify-between gap-3 mb-3 flex-wrap">
+        <div className="flex items-center gap-2">
+          <FlaskConical className="h-5 w-5" aria-hidden />
+          <h2 className="text-xl font-semibold tracking-tight">Research</h2>
+        </div>
+        <Link href="/projects" className={LINK}>
+          All projects →
+        </Link>
       </div>
 
       <p className="text-sm text-zinc-700 dark:text-zinc-300 max-w-5xl">
@@ -419,53 +357,8 @@ function Research() {
         By combining <span className="font-medium">learning</span>, <span className="font-medium">planning</span>, and <span className="font-medium">structured object models</span>, I build frameworks and algorithms that unify high-level reasoning with low-level control aiming toward autonomous robots that thrive in dynamic real-world settings.
       </p>
 
-      {/* Projects as the visual entry points into the research — not a second parallel grid of theme cards */}
-      <div id="projects" className="mt-5 grid md:grid-cols-3 gap-3">
-        {PROJECTS.map((prj) => {
-          const isExpanded = expandedProject === prj.slug;
-          const isOtherExpanded = expandedProject !== null && expandedProject !== prj.slug;
-
-          return (
-            <Link
-              key={prj.slug}
-              href={`/projects/${prj.slug}`}
-              className="block"
-              aria-label={`Read more about ${prj.title}`}
-            >
-              <Card
-                className={`overflow-hidden flex flex-col h-full transition-all duration-500 ease-in-out cursor-pointer ${
-                  isExpanded
-                    ? "ring-2 ring-[#E5E1EE] dark:ring-[#E5E1EE]/30 scale-105 shadow-2xl z-50"
-                    : isOtherExpanded
-                    ? "opacity-40 blur-sm"
-                    : ""
-                }`}
-                onMouseEnter={() => setExpandedProject(prj.slug)}
-                onMouseLeave={() => setExpandedProject(null)}
-              >
-                <CardHeader className="pb-2 min-h-[56px] flex items-center justify-center">
-                  <CardTitle className="text-base text-center leading-snug">{prj.title}</CardTitle>
-                </CardHeader>
-                <div className="w-full bg-zinc-100 dark:bg-zinc-800">
-                  <Image
-                    src={prj.img}
-                    alt={prj.title}
-                    width={1200}
-                    height={675}
-                    className="w-full h-40 object-cover"
-                    priority={false}
-                  />
-                </div>
-                <CardContent className="text-sm text-zinc-700 dark:text-zinc-300 flex flex-col h-full">
-                  <p className="mt-3">{prj.blurb}</p>
-                  <div className="mt-auto pt-3">
-                    <span className="underline">Learn more →</span>
-                  </div>
-                </CardContent>
-              </Card>
-            </Link>
-          );
-        })}
+      <div id="projects" className="mt-5">
+        <ProjectCards />
       </div>
     </section>
   );
@@ -661,27 +554,11 @@ function Contact() {
 }
 
 export default function AcademicSite() {
-  const [dark, setDark] = useState(false);
-  const [mounted, setMounted] = useState(false);
   const [educationExpanded, setEducationExpanded] = useState(false);
-  
-  useEffect(() => {
-    setMounted(true);
-    // Only run theme logic after component mounts
-    if (typeof window !== 'undefined') {
-      try {
-        const savedTheme = localStorage.getItem('theme');
-        const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-        const isDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
-        setDark(isDark);
-        document.documentElement.classList.toggle('dark', isDark);
-      } catch {}
-    }
-  }, []);
+
   return (
-    <div>
+    <PageWrapper>
       <div className="min-h-screen bg-[#FAFFFD] text-zinc-900 dark:bg-[#1A2B2F] dark:text-zinc-100">
-        <Header dark={dark} setDark={setDark} mounted={mounted} />
         <main>
           <Hero educationExpanded={educationExpanded} setEducationExpanded={setEducationExpanded} />
           <News />
@@ -695,15 +572,10 @@ export default function AcademicSite() {
         </footer>
       </div>
       <style>{`
-        /* Smooth scroll for in-page anchor links */
         html { scroll-behavior: smooth; }
-        
-        /* Ensure full-height base elements */
         html, body, #root { height: 100%; }
-        
-        /* Offset for sticky header when jumping to #anchors */
         [id] { scroll-margin-top: 84px; }
       `}</style>
-    </div>
+    </PageWrapper>
   );
 }

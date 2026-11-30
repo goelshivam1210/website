@@ -159,9 +159,10 @@ export default async function ProjectPage(
 
   return (
     <PageWrapper>
+      <div className="min-h-screen bg-[#FAFFFD] text-zinc-900 dark:bg-[#1A2B2F] dark:text-zinc-100">
       <section className="max-w-6xl mx-auto px-4 py-10">
       {/* Back to Projects - Top */}
-      <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 mb-6 transition-colors">
+      <Link href="/projects" className="inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 mb-6 transition-colors">
         <ArrowLeft className="h-4 w-4" />
         <span>Back to Projects</span>
       </Link>
@@ -280,11 +281,12 @@ export default async function ProjectPage(
       ) : null}
       
       {/* Back to Projects - Bottom */}
-      <Link href="/#projects" className="inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 mt-10 transition-colors">
+      <Link href="/projects" className="inline-flex items-center gap-2 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100 mt-10 transition-colors">
         <ArrowLeft className="h-4 w-4" />
         <span>Back to Projects</span>
       </Link>
       </section>
+      </div>
     </PageWrapper>
   );
 }
