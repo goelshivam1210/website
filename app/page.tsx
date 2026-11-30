@@ -159,7 +159,7 @@ const TEACHING = [
 const DISSERTATION_URL = "https://www.proquest.com/openview/58923caf9b69fdec8403710154acaefb/1?pq-origsite=gscholar&cbl=18750&diss=y";
 
 const NEWS: { date: string; text: ReactNode }[] = [
-  { date: "Fall 2026", text: "Joined the University of Alberta and Amii as a Postdoctoral Researcher with Matt Taylor in the IRL Lab." },
+  { date: "Nov 2026", text: "Joined the University of Alberta and Amii as a Postdoctoral Researcher with Matt Taylor in the IRL Lab." },
   { date: "Aug 2026", text: "Graduated from Tufts University." },
   { date: "May 2026", text: <>Defended my Ph.D. dissertation, <a href={DISSERTATION_URL} target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Structured Abstractions for Learning and Adaptation in Open-World Environments</a>.</> },
   { date: "May 2025", text: "FLEX at ICRA 2025 (Atlanta, GA)." },
@@ -254,7 +254,7 @@ function Hero({ educationExpanded, setEducationExpanded }: { educationExpanded: 
 
             <div className="mt-4 space-y-3 leading-relaxed text-zinc-700 dark:text-zinc-300">
               <p>
-                I am an incoming postdoctoral researcher at the{" "}
+                I am a postdoctoral researcher at the{" "}
                 <a href="https://www.ualberta.ca" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">University of Alberta</a>
                 {" "}and{" "}
                 <a href="https://www.amii.ca" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Amii</a>
@@ -267,7 +267,7 @@ function Hero({ educationExpanded, setEducationExpanded }: { educationExpanded: 
                 .
               </p>
               <p>
-                I recently completed my Ph.D. in Computer Science at{" "}
+                I completed my Ph.D. in Computer Science at{" "}
                 <a href="https://www.tufts.edu" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Tufts University</a>
                 {" "}with a focus on AI and Robotics, where I worked with{" "}
                 <a href="https://www.cs.tufts.edu/~jsinapov" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Jivko Sinapov</a>
@@ -276,6 +276,9 @@ function Hero({ educationExpanded, setEducationExpanded }: { educationExpanded: 
                 . My{" "}
                 <a href="https://www.proquest.com/openview/58923caf9b69fdec8403710154acaefb/1?pq-origsite=gscholar&cbl=18750&diss=y" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">dissertation</a>
                 {" "}explored how structured abstractions can help robots to learn and adapt when facing novelty in open-world environments.
+              </p>
+              <p>
+                I am currently interested in how AI agents can develop conversational capabilities for human–robot dialogue that support task autonomy in open-world scenarios.
               </p>
               <p>
                 <span className="font-medium text-zinc-800 dark:text-zinc-200">Research interests:</span>{" "}
