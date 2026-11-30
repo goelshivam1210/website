@@ -267,6 +267,9 @@ function Hero({ educationExpanded, setEducationExpanded }: { educationExpanded: 
                 .
               </p>
               <p>
+                I am currently interested in how AI agents can develop conversational capabilities for human–robot dialogue that support task autonomy in open-world scenarios.
+              </p>
+              <p>
                 I completed my Ph.D. in Computer Science at{" "}
                 <a href="https://www.tufts.edu" target="_blank" rel="noopener noreferrer" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Tufts University</a>
                 {" "}with a focus on AI and Robotics, where I worked with{" "}
@@ -278,15 +281,17 @@ function Hero({ educationExpanded, setEducationExpanded }: { educationExpanded: 
                 {" "}explored how structured abstractions can help robots to learn and adapt when facing novelty in open-world environments.
               </p>
               <p>
-                I am currently interested in how AI agents can develop conversational capabilities for human–robot dialogue that support task autonomy in open-world scenarios.
-              </p>
-              <p>
                 <span className="font-medium text-zinc-800 dark:text-zinc-200">Research interests:</span>{" "}
                 open-world robotics, human–robot interaction, and reinforcement learning for robotics.
               </p>
               <p>
                 My long-term goal is to build autonomous robots that can handle the unexpected and efficiently learn, adapt, and improve by observing our daily lives — not just tools, but lifelong collaborators in our homes and workplaces.{" "}
                 <a href="#research" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">Know more about my research →</a>
+              </p>
+              <p>
+                I am always looking for awesome collaborators — if a project seems interesting to you, please don’t hesitate to{" "}
+                <a href="#contact" className="text-[#004777] dark:text-[#3AAFB9] hover:underline">contact me</a>
+                {" "}for a chat.
               </p>
             </div>
 
