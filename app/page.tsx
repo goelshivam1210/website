@@ -19,6 +19,7 @@ const PROFILE = {
   office: "7-250C University Commons (UComm)",
   address: "Edmonton, Alberta, Canada T6G 2E8",
   email: "goelshivam1210@gmail.com",
+  emailUalberta: "goel6@ualberta.ca",
   scholar: "https://scholar.google.com/citations?user=aKKyLbMAAAAJ",
   github: "https://github.com/goelshivam1210",
   linkedin: "https://www.linkedin.com/in/goelshivam12/",
@@ -225,8 +226,7 @@ function Hero({ educationExpanded, setEducationExpanded }: { educationExpanded: 
               </p>
               <p>
                 I am always looking for awesome collaborators. If a project seems interesting to you, please don’t hesitate to{" "}
-                <a href="#contact" className={LINK}>contact me</a>
-                {" "}for a chat.
+                <a href="#contact" className={LINK}>reach out</a>.
               </p>
             </div>
 
@@ -256,6 +256,9 @@ function Hero({ educationExpanded, setEducationExpanded }: { educationExpanded: 
             <div className="space-y-2">
               <div className="flex items-center gap-2 text-zinc-700 dark:text-zinc-300">
                 <MapPin className="h-4 w-4"/> {PROFILE.location}
+              </div>
+              <div className="flex items-center gap-2 text-zinc-700 dark:text-zinc-300">
+                <Mail className="h-4 w-4"/> <a className="underline" href={`mailto:${PROFILE.emailUalberta}`}>{PROFILE.emailUalberta}</a>
               </div>
               <div className="flex items-center gap-2 text-zinc-700 dark:text-zinc-300">
                 <Mail className="h-4 w-4"/> <a className="underline" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a>
@@ -529,6 +532,7 @@ function Contact() {
         <CardContent className="pt-6 text-sm">
           <div className="grid md:grid-cols-2 gap-4">
             <div className="space-y-2">
+              <div className="flex items-center gap-2"><Mail className="h-4 w-4"/> <a className="underline" href={`mailto:${PROFILE.emailUalberta}`}>{PROFILE.emailUalberta}</a></div>
               <div className="flex items-center gap-2"><Mail className="h-4 w-4"/> <a className="underline" href={`mailto:${PROFILE.email}`}>{PROFILE.email}</a></div>
               <div className="flex items-center gap-2"><MapPin className="h-4 w-4"/> {PROFILE.location}</div>
               <div className="flex items-start gap-2">
@@ -542,7 +546,7 @@ function Contact() {
               <div className="flex items-center gap-2"><Linkedin className="h-4 w-4"/> <a className="underline" href={PROFILE.linkedin}>LinkedIn</a></div>
             </div>
             <Button asChild>
-              <a href={`mailto:${PROFILE.email}?subject=Hello from your website`}>
+              <a href={`mailto:${PROFILE.emailUalberta}?subject=Hello from your website`}>
                 Say hi <ArrowRight className="ml-1 h-4 w-4"/>
               </a>
             </Button>
